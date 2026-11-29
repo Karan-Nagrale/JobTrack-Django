@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Interview | JobTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4 text-center">
+
+                    <h3 class="text-danger mb-3">
+
+                        Delete Interview?
+
+                    </h3>
+
+
+                    <p>
+
+                        Are you sure you want to delete this interview?
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            {{ interview.job_application.company_name }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        {{ interview.job_application.job_title }}
+
+                    </p>
+
+
+                    <p class="text-muted">
+
+                        {{ interview.interview_date }}
+
+                        at
+
+                        {{ interview.interview_time|time:"h:i A" }}
+
+                    </p>
+
+
+                    <p class="text-muted">
+
+                        This action cannot be undone.
+
+                    </p>
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            Yes, Delete
+
+                        </button>
+
+
+                        <a href="{% url 'interview_detail' interview.pk %}"
+                           class="btn btn-outline-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

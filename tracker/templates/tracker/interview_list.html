@@ -1,0 +1,317 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Interviews | JobTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'tracker/css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>My Interviews</h2>
+
+            <p class="text-muted">
+                Manage your scheduled interviews.
+            </p>
+
+        </div>
+
+        <a href="{% url 'interview_create' %}"
+           class="btn btn-primary">
+
+            + Schedule Interview
+
+        </a>
+
+    </div>
+
+
+    <!-- Messages -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-success alert-dismissible fade show">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- Search and Filter -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-3">
+
+                <div class="col-md-7">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search company, job or round..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select name="filter" class="form-select">
+
+                        <option value="upcoming"
+                            {% if filter_type == 'upcoming' %}selected{% endif %}>
+                            Upcoming Interviews
+                        </option>
+
+                        <option value="past"
+                            {% if filter_type == 'past' %}selected{% endif %}>
+                            Past Interviews
+                        </option>
+
+                        <option value="all"
+                            {% if filter_type == 'all' %}selected{% endif %}>
+                            All Interviews
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="submit"
+                            class="btn btn-dark w-100">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Interview Table -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company</th>
+
+                            <th>Job Title</th>
+
+                            <th>Round</th>
+
+                            <th>Date</th>
+
+                            <th>Time</th>
+
+                            <th>Type</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for interview in page_obj %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ interview.job_application.company_name }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ interview.job_application.job_title }}
+                                </td>
+
+                                <td>
+                                    {{ interview.round_name|default:"Interview" }}
+                                </td>
+
+                                <td>
+                                    {{ interview.interview_date }}
+                                </td>
+
+                                <td>
+                                    {{ interview.interview_time|time:"h:i A" }}
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-info text-dark">
+                                        {{ interview.interview_type }}
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <a href="{% url 'interview_detail' interview.pk %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+
+                                    <a href="{% url 'interview_edit' interview.pk %}"
+                                       class="btn btn-sm btn-outline-warning">
+                                        Edit
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="7" class="text-center py-4">
+
+                                    No interviews found.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+
+            {% if page_obj.has_other_pages %}
+
+                <nav>
+
+                    <ul class="pagination justify-content-center mt-4">
+
+                        {% if page_obj.has_previous %}
+
+                            <li class="page-item">
+
+                                <a class="page-link"
+                                   href="?search={{ search_query|urlencode }}&filter={{ filter_type }}&page={{ page_obj.previous_page_number }}">
+
+                                    Previous
+
+                                </a>
+
+                            </li>
+
+                        {% endif %}
+
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+
+                                {{ page_obj.number }} /
+                                {{ page_obj.paginator.num_pages }}
+
+                            </span>
+
+                        </li>
+
+
+                        {% if page_obj.has_next %}
+
+                            <li class="page-item">
+
+                                <a class="page-link"
+                                   href="?search={{ search_query|urlencode }}&filter={{ filter_type }}&page={{ page_obj.next_page_number }}">
+
+                                    Next
+
+                                </a>
+
+                            </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </nav>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-4">
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-outline-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
