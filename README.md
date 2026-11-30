@@ -17,6 +17,35 @@ JobTrack is a web-based Job Application Management System developed using Python
 - User-specific data access and authentication
 - Responsive interface using Bootstrap
 
+## Screenshots
+
+### Login
+![Login](screenshorts/login.png)
+
+### Register
+![Register](screenshorts/register.png)
+
+### Dashboard
+![Dashboard](screenshorts/dashboard.png)
+
+### My Applications
+![My Applications](screenshorts/applications.png)
+
+### Add Job Application
+![Add Job Application](screenshorts/add-application.png)
+
+### Application Details
+![Application Details](screenshorts/application-details.png)
+
+### My Interviews
+![My Interviews](screenshorts/interviews.png)
+
+### Interview Calendar
+![Interview Calendar](screenshorts/interview-calendar.png)
+
+### Account Settings
+![Account Settings](screenshorts/account-settings.png)
+
 ## Technology Stack
 
 **Backend**
